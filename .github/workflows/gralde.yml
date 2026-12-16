@@ -11,9 +11,14 @@
       branches: [ "master" ]
 
     # group a set of actions that will be executed
+    # - every job is running on a fresh virtual server environment
   jobs:
     build:
-      runs-on: ubuntu-latest
+        # define the environment of the git server
+      runs-on: ${{matrix.os}}
+      strategy:
+        matrix:
+          os: [ ubuntu-latest, windows-latest, macOS-latest ]
 
       steps:
         - name: Checkout repository
@@ -44,3 +49,6 @@
 
         - name: Build with Gradle
           run: ./gradlew clean build
+
+    publish:
+      needs: build
