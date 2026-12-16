@@ -1,21 +1,29 @@
 
   name: Kotlin Gradle CI
 
+    # name of GitHub events that trigger a workflow
   on:
+      # everytime a push to main - jobs (workflow) is triggered
     push:
       branches: [ "main" ]
+      # if you merge something into master - jobs (workflow) is triggered
     pull_request:
       branches: [ "main" ]
 
+    # group a set of actions that will be executed
   jobs:
     build:
       runs-on: ubuntu-latest
 
       steps:
         - name: Checkout repository
+            # the preset actions are to find here - checkout preset
+            # uses keyword - use the action given!
           uses: actions/checkout@v4
 
         - name: Set up JDK 17
+            # doesn't it have to be kotlin here?
+            # this action sets up the environment
           uses: actions/setup-java@v4
           with:
             java-version: '17'
@@ -26,6 +34,7 @@
           uses: gradle/actions/setup-gradle@v4
 
         - name: Grant execute permission
+            # run - everytime a command is used
           run: chmod +x gradlew
 
         - name: Verify Java and Gradle versions
