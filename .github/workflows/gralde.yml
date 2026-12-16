@@ -51,4 +51,5 @@
           run: ./gradlew clean build
 
     publish:
+
       needs: build
