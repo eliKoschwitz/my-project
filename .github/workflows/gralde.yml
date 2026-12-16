@@ -5,10 +5,10 @@
   on:
       # everytime a push to main - jobs (workflow) is triggered
     push:
-      branches: [ "main" ]
+      branches: [ "master" ]
       # if you merge something into master - jobs (workflow) is triggered
     pull_request:
-      branches: [ "main" ]
+      branches: [ "master" ]
 
     # group a set of actions that will be executed
   jobs:
