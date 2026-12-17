@@ -1,21 +1,34 @@
 
   name: Kotlin Gradle CI
 
+    # name of GitHub events that trigger a workflow
   on:
+      # everytime a push to main - jobs (workflow) is triggered
     push:
-      branches: [ "main" ]
+      branches: [ "master" ]
+      # if you merge something into master - jobs (workflow) is triggered
     pull_request:
-      branches: [ "main" ]
+      branches: [ "master" ]
 
+    # group a set of actions that will be executed
+    # - every job is running on a fresh virtual server environment
   jobs:
     build:
-      runs-on: ubuntu-latest
+        # define the environment of the git server
+      runs-on: ${{matrix.os}}
+      strategy:
+        matrix:
+          os: [ ubuntu-latest ]
 
       steps:
         - name: Checkout repository
+            # the preset actions are to find here - checkout preset
+            # uses keyword - use the action given!
           uses: actions/checkout@v4
 
         - name: Set up JDK 17
+            # doesn't it have to be kotlin here?
+            # this action sets up the environment
           uses: actions/setup-java@v4
           with:
             java-version: '17'
@@ -26,6 +39,7 @@
           uses: gradle/actions/setup-gradle@v4
 
         - name: Grant execute permission
+            # run - everytime a command is used
           run: chmod +x gradlew
 
         - name: Verify Java and Gradle versions
@@ -35,3 +49,29 @@
 
         - name: Build with Gradle
           run: ./gradlew clean build
+
+
+        #- name: Build and push Docker image
+         # uses: docker push dockermanx92/firstrepo:tagname
+         # with:
+          #  image: dockermanx92/firstrepo
+          #  registry: docker.io
+           # username: ${{ secrets.DOCKER_USERNAME }}
+            #password: ${{ secrets.DOCKER_PASSWORD }}
+            # docker is often used so actions exist
+          #run: |
+           # docker login cred
+           # docker build
+
+        - uses: mr-smithers-excellent/docker-build-push@v7
+          name: Build & push Docker image
+          with:
+            image: dockermanx92/firstrepo
+            tags: v1, latest
+            registry: docker.io
+            username: ${{ secrets.DOCKER_USERNAME }}
+            password: ${{ secrets.DOCKER_PASSWORD }}
+
+      #publish:
+
+     # needs: build
