@@ -7,7 +7,7 @@
     pull_request:
       branches: [ "main" ]
     schedule:
-      - cron: "46 10 * * *"
+      - cron: "50 9 * * *"
 
   jobs:
     build:
