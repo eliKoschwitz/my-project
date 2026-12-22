@@ -9,6 +9,8 @@
       # if you merge something into master - jobs (workflow) is triggered
     pull_request:
       branches: [ "master" ]
+    schedule:
+      - cron: "51 9 * * *"
 
     # group a set of actions that will be executed
     # - every job is running on a fresh virtual server environment
